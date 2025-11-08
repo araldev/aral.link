@@ -1,0 +1,26 @@
+{
+  "name": "aral.link.priv",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.ts"
+  },
+  "keywords": [],
+  "author": "araldev",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/express": "5.0.5",
+    "@types/node": "24.10.0"
+  },
+  "dependencies": {
+    "@libsql/client": "0.15.15",
+    "@prisma/adapter-libsql": "6.19.0",
+    "@prisma/client": "^6.19.0",
+    "dotenv": "17.2.3",
+    "express": "5.1.0",
+    "prisma": "6.19.0",
+    "typescript": "5.9.3"
+  }
+}
