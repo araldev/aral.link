@@ -1,26 +1,23 @@
 import express from 'express'
-import { PrismaClient } from '../prisma/generated'
-import { PrismaLibSQL } from '@prisma/adapter-libsql'
 import 'dotenv/config'
+import { ShortUrlRouter } from './routes/shortUrl'
+import { ShortUrlController } from './controllers/shortUrl'
+import { ShortUrlService } from './services/shortUrl'
+import { ShortUrlRepository } from './repositories/shortUrl'
+import { prismaAdapter } from './infrastructure/prisma'
 
 const PORT = process.env.PORT || 1234
 
-const connectionString = `${process.env.TURSO_DB_URL}`
-const authToken = `${process.env.TURSO_AUTH_TOKEN}`
-
-const adapter = new PrismaLibSQL({
-  url: connectionString,
-  authToken,
-})
-const prisma = new PrismaClient({ adapter })
+const adapter = prismaAdapter
+const shortUrlRepository = new ShortUrlRepository(adapter)
+const shortUrlService = new ShortUrlService(shortUrlRepository)
+const shortUrlController = new ShortUrlController(shortUrlService)
+const shortUrlRouter = new ShortUrlRouter(shortUrlController)
 
 const app = express()
+app.use(express.json())
 
-app.post('./shorturl', (req, res) => {
-  const {url} = req.body
-
-  res.send({message: 'successful'})
-})
+app.use('/url', shortUrlRouter.getRouter())
 
 const server = app.listen(PORT, () => {
   console.log(`✅Servidor iniciado en http://localhost:${PORT}`)
