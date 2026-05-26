@@ -16,10 +16,11 @@ datasource db {
 }
 
 model Url {
-  idUrl       Int    @id @default(autoincrement())
+  idUrl       Int     @id @default(autoincrement())
   originalUrl String
-  shortUrl    String
-  user        User?  @relation(fields: [idUser], references: [idUser])
+  customCode  String? @unique
+  shortUrl    String  @unique
+  user        User?   @relation(fields: [idUser], references: [idUser])
   idUser      Int?
 }
 
